@@ -20,6 +20,7 @@ const paths = {
   contact: <path d="M4 6h16v12H4V6ZM4 6l8 7 8-7" />,
   star: <path d="M12 3.5 14.5 9l6 .6-4.5 4 1.3 5.9L12 16.7 6.7 19.5 8 13.6 3.5 9.6l6-.6L12 3.5Z" />,
   profile: <path d="M6 4h9l3 3v13H6V4ZM15 4v3h3M9 12h6M9 15.5h6" />,
+  privacy: <path d="M12 3 19 6v5c0 4.7-2.9 8.2-7 10-4.1-1.8-7-5.3-7-10V6l7-3ZM9.5 12l1.7 1.7 3.6-4" />,
 };
 
 export default function NavIcon({ name }) {

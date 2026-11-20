@@ -9,6 +9,7 @@ import WhyChooseUsPage from "./pages/WhyChooseUsPage";
 import CompanyProfilePage from "./pages/CompanyProfilePage";
 import LoginPage from "./pages/LoginPage";
 import StudioPage from "./pages/StudioPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 
 export default function App() {
   return <Routes>
@@ -20,6 +21,7 @@ export default function App() {
       <Route path="/contact-us" element={<ContactUsPage />} />
       <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
       <Route path="/company-profile" element={<CompanyProfilePage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/studio" element={<StudioPage />} />
       <Route path="/studio/admin" element={<StudioPage expectedRole="admin" />} />

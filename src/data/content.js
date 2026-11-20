@@ -24,6 +24,7 @@ export const nav = [
   { label: "Contact Us", to: "/contact-us", icon: "contact" },
   { label: "Why Choose Omnivera", to: "/why-choose-us", icon: "star" },
   { label: "Company Profile", to: "/company-profile", icon: "profile" },
+  { label: "Privacy Policy", to: "/privacy-policy", icon: "privacy" },
 ];
 
 export const hero = {
