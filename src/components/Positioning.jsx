@@ -12,9 +12,9 @@ export default function Positioning() {
           <p className="mt-5 text-[16.5px] text-fog">{positioning.body}</p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-l border border-line bg-line md:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 auto-rows-fr gap-px overflow-hidden rounded-xl border border-line bg-line min-[360px]:grid-cols-2 md:mt-14 md:grid-cols-3">
           {positioning.pillars.map((p) => (
-            <div className="bg-navy p-8" key={p.title}>
+            <div className="h-full min-w-0 bg-navy p-5 sm:p-8" key={p.title}>
               <h3 className="text-[17px] font-semibold">{p.title}</h3>
               <p className="mt-3 text-[14.5px] text-fog">{p.body}</p>
             </div>

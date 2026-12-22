@@ -3,9 +3,11 @@ import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 import MobileBottomNav from "./MobileBottomNav";
+import { Menu } from "lucide-react";
 
 export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [desktopOpen, setDesktopOpen] = useState(true);
   const location = useLocation();
   const isStudio = location.pathname === "/login" || location.pathname.startsWith("/studio");
 
@@ -16,6 +18,25 @@ export default function Layout() {
       behavior: "auto",
     });
   }, [location.pathname]);
+
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        if (window.innerWidth >= 1024) setDesktopOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
   if (isStudio) return <Outlet />;
 
@@ -29,17 +50,34 @@ export default function Layout() {
       {/* Desktop sidebar */}
       <Sidebar
         open={mobileOpen}
-        onClose={() => setMobileOpen(false)}
+        collapsed={!desktopOpen}
+        onClose={() => {
+          setMobileOpen(false);
+          if (window.innerWidth >= 1024) setDesktopOpen(false);
+        }}
+        onOpen={() => {
+          setDesktopOpen(true);
+          setMobileOpen(false);
+        }}
       />
 
       {/* Main application area */}
-      <div className="app-main-area">
+      <div className={`app-main-area ${desktopOpen ? "" : "sidebar-collapsed"}`}>
 
         {/* Mobile fixed header */}
         <header
-  className="mobile-header lg:hidden"
+  className="mobile-header"
   aria-label="Mobile header"
 >
+  <button
+    type="button"
+    className="menu-button"
+    onClick={() => setMobileOpen(true)}
+    aria-label="Open navigation"
+    aria-expanded={mobileOpen}
+  >
+    <Menu size={22} />
+  </button>
   <img
     src="/Images/logo.png"
     alt="Omnivera"
